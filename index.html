@@ -38,22 +38,26 @@
     padding-bottom: calc(84px + var(--safe-bottom));
   }
 
-  /* ヘッダー */
-  header {
+  /* 固定上部エリア（ヘッダー＋常設レース表示バー＋ステップタブ） */
+  .top-fixed-group {
     position: sticky;
     top: 0;
     z-index: 100;
+    background: #07120c;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.55);
+  }
+
+  header {
     background: linear-gradient(180deg, #07120c 0%, #0f2418 100%);
-    border-bottom: 2px solid var(--accent-gold-dark);
-    padding: 10px 14px;
+    border-bottom: 1px solid var(--border-color);
+    padding: 9px 14px;
     display: flex;
     justify-content: space-between;
     align-items: center;
-    box-shadow: 0 4px 12px rgba(0,0,0,0.5);
   }
 
   .app-title {
-    font-size: 1.02rem;
+    font-size: 1.0rem;
     font-weight: 800;
     color: var(--accent-gold);
     letter-spacing: 0.03em;
@@ -66,14 +70,69 @@
     background: var(--bg-card-light);
     border: 1px solid var(--accent-gold-dark);
     color: var(--text-main);
-    padding: 6px 10px;
+    padding: 5px 10px;
     border-radius: 20px;
-    font-size: 0.78rem;
+    font-size: 0.76rem;
     font-weight: 700;
     cursor: pointer;
     display: flex;
     align-items: center;
     gap: 4px;
+  }
+
+  /* 全画面共通：常設レース表示バー */
+  .current-race-bar {
+    background: linear-gradient(90deg, #102a1c 0%, #193f2b 50%, #102a1c 100%);
+    border-top: 1px solid rgba(245, 197, 66, 0.35);
+    border-bottom: 2px solid var(--accent-gold-dark);
+    padding: 6px 14px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    font-size: 0.82rem;
+    transition: background 0.35s ease;
+  }
+
+  .current-race-bar.updated {
+    animation: raceBarFlash 0.9s ease;
+  }
+
+  @keyframes raceBarFlash {
+    0% { background: #f5c542; color: #111; }
+    100% { background: linear-gradient(90deg, #102a1c 0%, #193f2b 50%, #102a1c 100%); }
+  }
+
+  .crb-left {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    min-width: 0;
+  }
+
+  .crb-badge {
+    background: var(--accent-gold);
+    color: #111;
+    font-size: 0.68rem;
+    font-weight: 900;
+    padding: 2px 6px;
+    border-radius: 4px;
+    flex-shrink: 0;
+  }
+
+  .crb-title {
+    font-weight: 800;
+    color: #ffffff;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .crb-count {
+    font-size: 0.72rem;
+    font-weight: 700;
+    color: var(--accent-gold);
+    flex-shrink: 0;
   }
 
   /* ステップインジケーター */
@@ -86,8 +145,8 @@
   .step-tab {
     flex: 1;
     text-align: center;
-    padding: 10px 4px;
-    font-size: 0.82rem;
+    padding: 9px 4px;
+    font-size: 0.8rem;
     font-weight: 700;
     color: var(--text-sub);
     border-bottom: 3px solid transparent;
@@ -268,7 +327,7 @@
     cursor: pointer;
   }
 
-  /* 出走馬カード（スマホ最適化） */
+  /* 出走馬カード */
   .horse-list {
     display: flex;
     flex-direction: column;
@@ -299,7 +358,6 @@
     min-width: 0;
   }
 
-  /* JRA準拠 枠色バッジ */
   .waku-badge {
     width: 30px;
     height: 30px;
@@ -336,7 +394,6 @@
     color: var(--text-sub);
   }
 
-  /* 印ボタン（タップ切替） */
   .mark-btn {
     background: #0b1911;
     border: 2px solid var(--accent-gold);
@@ -353,7 +410,6 @@
     justify-content: center;
   }
 
-  /* 5パラメータミニバー */
   .param-bars {
     display: grid;
     grid-template-columns: repeat(5, 1fr);
@@ -413,7 +469,6 @@
     line-height: 1.35;
   }
 
-  /* 重み付けバランス表示 */
   .weight-box {
     background: var(--bg-card);
     border: 1px solid var(--border-color);
@@ -451,7 +506,6 @@
     font-weight: 700;
   }
 
-  /* 期待値ランキングプレビュー */
   .preview-row {
     display: flex;
     align-items: center;
@@ -472,7 +526,7 @@
     font-size: 0.8rem;
   }
 
-  /* 下部固定メインアクションバー（親指操作最適化） */
+  /* 下部固定メインアクションバー */
   .bottom-bar {
     position: fixed;
     bottom: 0;
@@ -524,6 +578,18 @@
   }
   #race-overlay.active {
     display: flex;
+  }
+
+  .race-top-banner {
+    background: #0e2619;
+    border-bottom: 1px solid rgba(245, 197, 66, 0.4);
+    padding: 5px 12px;
+    font-size: 0.78rem;
+    font-weight: 800;
+    color: var(--accent-gold);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
   }
 
   .live-header {
@@ -585,7 +651,7 @@
   #result-panel {
     position: absolute;
     inset: 0;
-    background: rgba(6, 16, 10, 0.93);
+    background: rgba(6, 16, 10, 0.94);
     backdrop-filter: blur(6px);
     display: none;
     flex-direction: column;
@@ -602,6 +668,12 @@
     margin-bottom: 12px;
     animation: slamIn 0.45s cubic-bezier(0.17, 0.89, 0.32, 1.28) forwards;
   }
+  .result-race-name {
+    font-size: 0.9rem;
+    font-weight: 800;
+    color: #a8f0c6;
+    margin-bottom: 4px;
+  }
   .result-sub-mode {
     display: inline-block;
     background: var(--accent-gold);
@@ -610,7 +682,7 @@
     font-weight: 900;
     padding: 3px 12px;
     border-radius: 20px;
-    margin-bottom: 4px;
+    margin-bottom: 6px;
   }
   .result-main-title {
     font-size: 1.65rem;
@@ -752,16 +824,27 @@
 </head>
 <body>
 
-<header>
-  <div class="app-title">🏇 極・競馬AI予想シミュレーター</div>
-  <button class="sound-btn" id="soundToggleBtn" onclick="cycleSoundMode()">🔊 実況+音</button>
-</header>
+<div class="top-fixed-group">
+  <header>
+    <div class="app-title">🏇 極・競馬AI予想シミュレーター</div>
+    <button class="sound-btn" id="soundToggleBtn" onclick="cycleSoundMode()">🔊 実況+音</button>
+  </header>
 
-<nav class="step-nav">
-  <div class="step-tab active" id="tab-1" onclick="switchStep(1)">① 資料・出馬表</div>
-  <div class="step-tab" id="tab-2" onclick="switchStep(2)">② 予想モード</div>
-  <div class="step-tab" id="tab-3" onclick="startRaceSequence()">③ レース出走</div>
-</nav>
+  <!-- 全画面共通：常設レース表示バー -->
+  <div class="current-race-bar" id="currentRaceBar">
+    <div class="crb-left">
+      <span class="crb-badge">読込中</span>
+      <span class="crb-title" id="globalRaceTitle">有馬記念（中山芝2500m）</span>
+    </div>
+    <span class="crb-count" id="globalRaceCount">8頭立て</span>
+  </div>
+
+  <nav class="step-nav">
+    <div class="step-tab active" id="tab-1" onclick="switchStep(1)">① 資料・出馬表</div>
+    <div class="step-tab" id="tab-2" onclick="switchStep(2)">② 予想モード</div>
+    <div class="step-tab" id="tab-3" onclick="startRaceSequence()">③ レース出走</div>
+  </nav>
+</div>
 
 <div class="container">
   <!-- ================= STEP 1: 資料投入・出馬表 ================= -->
@@ -808,7 +891,7 @@
 
     <div class="sec-title">
       <span>出走馬データ（印をタップで変更可）</span>
-      <span style="font-size:0.74rem; color:var(--text-sub);" id="raceTitleLabel">サンプル出馬表</span>
+      <span style="font-size:0.74rem; color:var(--text-sub);" id="raceTitleLabel">有馬記念（中山芝2500m）</span>
     </div>
     <div class="horse-list" id="horseListContainer"></div>
   </section>
@@ -835,6 +918,10 @@
 
 <!-- ================= STEP 3: 全画面レース演出 ================= -->
 <div id="race-overlay">
+  <div class="race-top-banner">
+    <span id="raceOverlayTitle">🏇 有馬記念（中山芝2500m）</span>
+    <span id="raceOverlayCount">8頭立て</span>
+  </div>
   <div class="live-header">
     <span class="live-tag">LIVE中継</span>
     <div class="live-telop" id="liveTelop">ゲートイン完了！まもなく発走します…</div>
@@ -848,6 +935,7 @@
   <!-- 「どどーん！」結果発表パネル -->
   <div id="result-panel">
     <div class="result-banner">
+      <div class="result-race-name" id="resRaceName">🏇 有馬記念（中山芝2500m）</div>
       <div class="result-sub-mode" id="resModeBadge">総合判断モード</div>
       <div class="result-main-title">🏁 予想レース結果確定！</div>
     </div>
@@ -867,6 +955,7 @@
 /* ==========================================================================
    1. 初期データ定義・予想重視モード
    ========================================================================== */
+const DEFAULT_RACE_TITLE = "有馬記念（中山芝2500m）";
 const DEFAULT_HORSES = [
   { num: 1, waku: 1, name: "シャフリヤール", odds: 14.2, style: "先行", mark: "△", pro: 76, stat: 82, oddsScore: 65, buzz: 70, pace: 85 },
   { num: 2, waku: 2, name: "ドウデュース", odds: 2.4, style: "追込", mark: "◎", pro: 95, stat: 96, oddsScore: 94, buzz: 96, pace: 82 },
@@ -932,12 +1021,33 @@ const MODES = [
 const MARKS = ["◎", "○", "▲", "△", "無"];
 
 let currentStep = 1;
+let currentRaceTitle = DEFAULT_RACE_TITLE;
 let horses = JSON.parse(JSON.stringify(DEFAULT_HORSES));
 let selectedModeId = "balanced";
 let soundMode = 2; // 2: 実況+音, 1: 効果音のみ, 0: 消音
 
 /* ==========================================================================
-   2. AI資料収集プロンプト生成・クリップボードコピー
+   2. 全画面共通のレース表示バー同期・フラッシュ演出
+   ========================================================================== */
+function syncRaceDisplay(flash = false) {
+  const countText = `${horses.length}頭立て`;
+  document.getElementById("globalRaceTitle").textContent = currentRaceTitle;
+  document.getElementById("globalRaceCount").textContent = countText;
+  document.getElementById("raceTitleLabel").textContent = currentRaceTitle;
+  document.getElementById("raceOverlayTitle").textContent = `🏇 ${currentRaceTitle}`;
+  document.getElementById("raceOverlayCount").textContent = countText;
+  document.getElementById("resRaceName").textContent = `🏇 ${currentRaceTitle}`;
+
+  if (flash) {
+    const bar = document.getElementById("currentRaceBar");
+    bar.classList.remove("updated");
+    void bar.offsetWidth;
+    bar.classList.add("updated");
+  }
+}
+
+/* ==========================================================================
+   3. AI資料収集プロンプト生成・クリップボードコピー
    ========================================================================== */
 function handleRaceSelectChange() {
   const sel = document.getElementById("raceSelect").value;
@@ -1011,9 +1121,10 @@ function showCopySuccess() {
 }
 
 /* ==========================================================================
-   3. UI描画・データ取込（JSON形式 ＋ 自由テキスト両対応）
+   4. UI描画・データ取込（JSON形式 ＋ 自由テキスト両対応）
    ========================================================================== */
 function init() {
+  syncRaceDisplay(false);
   renderHorseList();
   renderModes();
   updateModeDetails();
@@ -1081,7 +1192,6 @@ function renderHorseList() {
   `).join("");
 }
 
-/* JSON形式 & テキスト貼り付け両対応パーサー */
 function parseUserText() {
   const raw = document.getElementById("rawTextInput").value.trim();
   if (!raw) {
@@ -1089,7 +1199,6 @@ function parseUserText() {
     return;
   }
 
-  // 1. まずAIが生成したJSON形式かチェック
   const jsonMatch = raw.match(/\{[\s\S]*\}/);
   if (jsonMatch) {
     try {
@@ -1112,18 +1221,16 @@ function parseUserText() {
             pace: Math.min(99, Math.max(30, Number(h.pace) || 75))
           };
         });
-        document.getElementById("raceTitleLabel").textContent = obj.raceTitle || getSelectedRaceName();
+        currentRaceTitle = obj.raceTitle || getSelectedRaceName();
+        syncRaceDisplay(true);
         renderHorseList();
         updateModeDetails();
-        alert(`✅ AI分析データ（${horses.length}頭分）を完璧に取り込みました！`);
+        alert(`✅ 「${currentRaceTitle}」（${horses.length}頭分）を取り込みました！`);
         return;
       }
-    } catch (e) {
-      // JSONパース失敗時は下のテキスト行解析へフォールバック
-    }
+    } catch (e) {}
   }
 
-  // 2. 自由テキスト行解析（新聞記事や簡易メモ用）
   const lines = raw.split(/\n+/).map(l => l.trim()).filter(Boolean);
   const parsed = [];
   lines.slice(0, 18).forEach((line, idx) => {
@@ -1137,7 +1244,7 @@ function parseUserText() {
     let name = line
       .replace(/^(\d{1,2})\s+/, "")
       .replace(/(\d+(?:\.\d+)?)\s*倍.*/, "")
-      .split(/[\s　]/)[0] || `ホース${num}号`;
+      .split(/[\s ]/)[0] || `ホース${num}号`;
 
     let mark = idx === 0 ? "◎" : idx === 1 ? "○" : idx === 2 ? "▲" : "△";
     if (line.includes("◎")) mark = "◎";
@@ -1167,10 +1274,11 @@ function parseUserText() {
 
   if (parsed.length >= 2) {
     horses = parsed;
-    document.getElementById("raceTitleLabel").textContent = getSelectedRaceName();
+    currentRaceTitle = getSelectedRaceName();
+    syncRaceDisplay(true);
     renderHorseList();
     updateModeDetails();
-    alert(`✅ テキストから${parsed.length}頭分の資料を取り込みました！`);
+    alert(`✅ 「${currentRaceTitle}」（${parsed.length}頭分）を取り込みました！`);
   } else {
     alert("2頭以上のデータ行、またはAIから出力されたJSONデータを貼り付けてください。");
   }
@@ -1262,7 +1370,7 @@ function updateModeDetails() {
 }
 
 /* ==========================================================================
-   4. サウンド＆音声実況エンジン（iPhone / Android ブラウザ完全対応）
+   5. サウンド＆音声実況エンジン
    ========================================================================== */
 let audioCtx = null;
 let hoofTimer = null;
@@ -1381,7 +1489,7 @@ function speakLive(text) {
 }
 
 /* ==========================================================================
-   5. 全画面レースシミュレーション ＆ Canvasアニメーション
+   6. 全画面レースシミュレーション ＆ Canvasアニメーション
    ========================================================================== */
 let raceAnimId = null;
 const WAKU_COLORS = {
@@ -1405,6 +1513,7 @@ function closeRaceOverlay() {
 
 function startRaceSequence() {
   unlockAudio();
+  syncRaceDisplay(false);
   const overlay = document.getElementById("race-overlay");
   const resultPanel = document.getElementById("result-panel");
   overlay.classList.add("active");
@@ -1438,7 +1547,7 @@ function startRaceSequence() {
   resizeCanvas();
 
   playFanfare();
-  speakLive("ファンファーレが鳴り響きました！まもなくスタートです！");
+  speakLive(`${currentRaceTitle}、ファンファーレが鳴り響きました！まもなくスタートです！`);
 
   let phase = "gate";
   let startTime = performance.now();
@@ -1639,6 +1748,7 @@ function triggerGoalFinish(finalOrder) {
 
 function showDodoonResults(finalOrder) {
   const mode = MODES.find(m => m.id === selectedModeId);
+  document.getElementById("resRaceName").textContent = `🏇 ${currentRaceTitle}`;
   document.getElementById("resModeBadge").textContent = `${mode.icon} ${mode.name}`;
 
   const top3 = finalOrder.slice(0, 3);
@@ -1675,7 +1785,7 @@ function showDodoonResults(finalOrder) {
   const sanrenpuku = [h1.num, h2.num, h3.num].sort((a, b) => a - b).join(" - ");
 
   document.getElementById("analysisContainer").innerHTML = `
-    <h4>📊 ${mode.name}による分析結論</h4>
+    <h4>📊 ${currentRaceTitle}（${mode.name}）分析結論</h4>
     <div>
       本命に推された<strong>${h1.num}番 ${h1.name}</strong>は、選択された「${mode.name}」の重み付けにおいて最高クラスの期待値（${h1.winProb.toFixed(1)}%）を記録し、直線でライバルを競り落としました。
     </div>
